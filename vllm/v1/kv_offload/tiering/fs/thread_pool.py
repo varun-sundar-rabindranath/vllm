@@ -176,6 +176,7 @@ class DualQueueThreadPool:
                 secondary = self._store_q if load_priority else self._load_q
                 task, state = primary.popleft() if primary else secondary.popleft()
             try:
+                sleep(5) # Sleep to make sure threads dont step on eachothers toes
                 start_time = time.monotonic()
                 task()
                 transfer_time = time.monotonic() - start_time
